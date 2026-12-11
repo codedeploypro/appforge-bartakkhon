@@ -37,6 +37,7 @@ jobs:
       - name: Prepare environment & keystore
         run: |
           rm -f local.properties
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
           if grep -q "secrets" app/build.gradle* 2>/dev/null && [ ! -f ".env" ]; then
             touch .env
           fi
@@ -47,6 +48,7 @@ jobs:
       - name: Build Debug APK
         run: |
           if [ -f "./gradlew" ] && [ -f "./gradle/wrapper/gradle-wrapper.jar" ]; then
+            sed -i 's/\r$//' ./gradlew
             chmod +x ./gradlew
             ./gradlew assembleDebug --no-daemon --stacktrace
           else
@@ -56,9 +58,13 @@ jobs:
       - name: Locate APK
         id: find_apk
         run: |
-          APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
+          APK_PATH=$(find . -path "*/build/outputs/apk/*" -name "*.apk" | head -n 1)
           if [ -z "$APK_PATH" ]; then
             APK_PATH=$(find . -name "*.apk" | head -n 1)
+          fi
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK file generated!"
+            exit 1
           fi
           echo "apk_path=$APK_PATH" >> $GITHUB_OUTPUT
           ls -lh "$APK_PATH"
