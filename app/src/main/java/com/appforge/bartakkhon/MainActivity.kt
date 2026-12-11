@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
-    private val homeUrl = "https://bartakkhon.vercel.app/"
+    private val homeUrl = "https://bartakkhon.vercel.app"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
                             <html><body style="background:#0f172a;color:#f8fafc;font-family:sans-serif;text-align:center;padding:48px 24px;">
                             <h2>Unable to load page</h2>
                             <p style="color:#94a3b8;">Check your internet connection and try again.</p>
-                            <button onclick="window.location.href='https://bartakkhon.vercel.app/'" style="padding:12px 24px;border:none;border-radius:10px;background:#10b981;color:#042f22;font-weight:bold;">Retry</button>
+                            <button onclick="window.location.href='https://bartakkhon.vercel.app'" style="padding:12px 24px;border:none;border-radius:10px;background:#10b981;color:#042f22;font-weight:bold;">Retry</button>
                             </body></html>
                         """.trimIndent()
                         view?.loadDataWithBaseURL(null, fallbackHtml, "text/html", "UTF-8", null)
